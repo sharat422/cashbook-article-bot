@@ -7,6 +7,11 @@ from datetime import date
 
 from .settings import ROOT, product_facts, read_json, write_json
 
+LOGO_URL = "https://www.bolcash.com/bolcash-logo.png"
+
+# Search keywords for every published guide (same set as the main site).
+ARTICLE_KEYWORDS = "bookkeeping app for distributors, FMCG distributor app, beat ledger app, GST billing app for distributors, daily cash close app, UPI payment tracker for distributors, distributor collection app, Tally export app, Bolcash"
+
 CSS = ("body{max-width:850px;margin:16px auto;padding:16px;font:18px/1.6 system-ui}"
        "table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px}"
        "h1{font-size:clamp(1.8rem,5vw,2.4rem)}a{overflow-wrap:anywhere}nav{margin-bottom:24px}"
@@ -19,15 +24,18 @@ def site():
 
 
 def page(title, description, body, url="", extra_head=""):
-    meta = f'<meta name="description" content="{html.escape(description, quote=True)}">'
+    meta = (f'<meta name="description" content="{html.escape(description, quote=True)}">'
+            f'<meta name="keywords" content="{ARTICLE_KEYWORDS}">')
     if url:
         meta += (f'<link rel="canonical" href="{url}"><meta property="og:title" content="{html.escape(title, quote=True)}">'
                  f'<meta property="og:description" content="{html.escape(description, quote=True)}">'
-                 f'<meta property="og:url" content="{url}"><meta property="og:type" content="article">')
+                 f'<meta property="og:url" content="{url}"><meta property="og:type" content="article">'
+                 f'<meta property="og:image" content="{LOGO_URL}">')
     return ('<!doctype html><html lang="en-IN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f"<title>{html.escape(title)} | Bolcash</title>{meta}<style>{CSS}</style>{extra_head}</head>"
-            f'<body><nav><a href="/guides/">Bolcash practical guides</a></nav><main>{body}</main></body></html>')
+            f'<body><nav><a href="https://www.bolcash.com/"><img src="{LOGO_URL}" alt="Bolcash" '
+            f'style="height:36px;width:auto"></a><br><a href="/guides/">Bolcash practical guides</a></nav><main>{body}</main></body></html>')
 
 
 def build_indexes(articles):
